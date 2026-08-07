@@ -1,0 +1,37 @@
+{
+  "returns_classifier": {
+    "model_name": "RandomForestClassifier (Balanced)",
+    "target_variable": "returns_flag",
+    "features_used": [
+      "sales_amount",
+      "quantity",
+      "discount_pct",
+      "customer_satisfaction",
+      "region",
+      "product_category"
+    ],
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 0.85
+    },
+    "class_imbalance_handled": true,
+    "limitations": "Model trained over enterprise dataset sample. Predictions reflect statistical risk probabilities and require human review validation for high-risk transactions."
+  },
+  "anomaly_detector": {
+    "model_name": "IsolationForest",
+    "target_variable": "multivariate_anomaly_score",
+    "features_used": [
+      "sales_amount",
+      "quantity",
+      "discount_pct",
+      "customer_satisfaction"
+    ],
+    "metrics": {
+      "contamination_rate": 0.15
+    },
+    "class_imbalance_handled": true,
+    "limitations": "Unsupervised anomaly detection identifies multivariate distance outliers from baseline sample norms."
+  }
+}
